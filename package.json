@@ -8,9 +8,11 @@
   "packageManager": "pnpm@10.33.0",
   "scripts": {
     "build": "nest build",
+    "heroku-postbuild": "pnpm exec prisma generate && pnpm run build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "lint": "eslint \"{src,test}/**/*.ts\" --fix",
-    "start": "nest start",
+    "start": "pnpm run start:prod",
+    "start:local": "nest start",
     "dev": "nest start --watch",
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
